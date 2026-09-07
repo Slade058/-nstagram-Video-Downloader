@@ -42,7 +42,7 @@ app.post('/api/video-info', async (req, res) => {
 
     try {
         // yt-dlp ile video bilgilerini al
-        const { stdout } = await execAsync(`yt-dlp --dump-json --no-download "${url}"`, {
+        const { stdout } = await execAsync(`yt-dlp --cookies-from-browser firefox --dump-json --no-download "${url}"`, {
             timeout: 30000
         });
 
@@ -87,7 +87,7 @@ app.post('/api/download', async (req, res) => {
         const outputPath = path.join(tempDir, `video_${timestamp}.mp4`);
 
         // yt-dlp ile videoyu indir
-        await execAsync(`yt-dlp -f "best[ext=mp4]/best" -o "${outputPath}" "${url}"`, {
+        await execAsync(`yt-dlp --cookies-from-browser firefox -f "best[ext=mp4]/best" -o "${outputPath}" "${url}"`, {
             timeout: 120000
         });
 
