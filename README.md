@@ -34,6 +34,21 @@ sudo apt install yt-dlp
 brew install yt-dlp
 ```
 
+> **⚠️ Important:** Instagram changes its structure frequently. If you get errors
+> (e.g. "Video bilgisi alınamadı"), update yt-dlp first:
+>
+> ```bash
+> yt-dlp -U
+> # If you get a permission error:
+> sudo yt-dlp -U
+> # Or reinstall via pip:
+> pip install -U yt-dlp
+> ```
+>
+> Instagram may block fetching video info without login. In that case, add your browser
+> cookies to the `/api/video-info` and `/api/download` requests
+> (e.g. `--cookies-from-browser chrome` in `server/server.js`).
+
 ## 🚀 Installation
 
 1. **Clone the repository**
